@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Gapush Gupush</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="inner-page">
+    <!-- Header (Solid) -->
+    <header class="header-solid">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="brand-logo">Gapush<span>Gupush</span></div>
+                    <div class="tagline">Revive Your Taste</div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="menu.html">Menu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="shop.html">Order Online</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item ms-lg-3">
+                            <a href="cart.html" class="btn btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span class="cart-count">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1>Checkout</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item"><a href="shop.html">Shop</a></li>
+                            <li class="breadcrumb-item"><a href="cart.html">Cart</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Section -->
+    <section class="section-padding">
+        <div class="container">
+            <form id="checkoutForm">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="checkout-form">
+                            <div class="form-section mb-5">
+                                <h4 class="section-title mb-4">Delivery Information</h4>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" name="name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Phone Number *</label>
+                                        <input type="tel" class="form-control" name="phone" required>
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <label class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" name="email">
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <label class="form-label">Delivery Address *</label>
+                                        <textarea class="form-control" name="address" rows="3" required></textarea>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Area</label>
+                                        <select class="form-select" name="area">
+                                            <option value="agrabad">Agrabad</option>
+                                            <option value="chawkbazar">Chawkbazar</option>
+                                            <option value="panchlaish">Panchlaish</option>
+                                            <option value="khulshi">Khulshi</option>
+                                            <option value="gachbaria">Gachbaria</option>
+                                            <option value="other">Other Area</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Delivery Time</label>
+                                        <select class="form-select" name="delivery_time">
+                                            <option value="asap">As Soon As Possible</option>
+                                            <option value="30">Within 30 minutes</option>
+                                            <option value="45">Within 45 minutes</option>
+                                            <option value="60">Within 1 hour</option>
+                                            <option value="specific">Specific Time</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section mb-5">
+                                <h4 class="section-title mb-4">Payment Method</h4>
+                                <div class="payment-methods">
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="radio" name="payment" id="cash" value="cash" checked>
+                                        <label class="form-check-label" for="cash">
+                                            <i class="fas fa-money-bill-wave me-2"></i> Cash on Delivery
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="radio" name="payment" id="bkash" value="bkash">
+                                        <label class="form-check-label" for="bkash">
+                                            <i class="fas fa-mobile-alt me-2"></i> bKash
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="radio" name="payment" id="card" value="card">
+                                        <label class="form-check-label" for="card">
+                                            <i class="fas fa-credit-card me-2"></i> Credit/Debit Card
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-details mt-4" id="bkashDetails" style="display: none;">
+                                    <div class="alert alert-info">
+                                        <p class="mb-2"><strong>bKash Payment Instructions:</strong></p>
+                                        <p class="mb-1">1. Send money to: <strong>01898-922200</strong></p>
+                                        <p class="mb-1">2. Use your order ID as reference</p>
+                                        <p class="mb-0">3. Keep the transaction ID for verification</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-details mt-4" id="cardDetails" style="display: none;">
+                                    <div class="row">
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label">Card Number</label>
+                                            <input type="text" class="form-control" placeholder="1234 5678 9012 3456">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Expiry Date</label>
+                                            <input type="text" class="form-control" placeholder="MM/YY">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">CVV</label>
+                                            <input type="text" class="form-control" placeholder="123">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h4 class="section-title mb-4">Additional Instructions</h4>
+                                <div class="mb-3">
+                                    <textarea class="form-control" name="instructions" rows="3" placeholder="Any special instructions for delivery?"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="order-summary">
+                            <h4 class="mb-4">Order Summary</h4>
+                            <div class="order-items" id="order-items">
+                                <!-- Order items will be loaded here -->
+                            </div>
+                            <div class="order-totals">
+                                <div class="total-item">
+                                    <span>Subtotal</span>
+                                    <span>৳ <span id="order-subtotal">0</span></span>
+                                </div>
+                                <div class="total-item">
+                                    <span>Delivery Charge</span>
+                                    <span>৳ <span id="order-delivery">0</span></span>
+                                </div>
+                                <div class="total-item">
+                                    <span>Tax (5%)</span>
+                                    <span>৳ <span id="order-tax">0</span></span>
+                                </div>
+                                <div class="total-item grand-total">
+                                    <span>Total</span>
+                                    <span>৳ <span id="order-total">0</span></span>
+                                </div>
+                            </div>
+                            
+                            <div class="terms-agreement mt-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">terms and conditions</a>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-lg w-100 mt-4" id="place-order">
+                                <i class="fas fa-shopping-bag me-2"></i> Place Order
+                            </button>
+                            
+                            <div class="alert alert-info mt-3">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <small>You'll receive an order confirmation via SMS</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a href="index.html" class="footer-logo">Gapush<span>Gupush</span></a>
+                    <div class="footer-tagline">Revive Your Taste</div>
+                    <p class="footer-about">Bringing you the best fusion of traditional Bangladeshi flavors and modern fast-food concepts in Chittagong.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/gapushgupush.bd" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="menu.html">Our Menu</a></li>
+                            <li><a href="shop.html">Order Online</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Contact Info</h5>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt me-2"></i> Chittagong, Bangladesh</li>
+                            <li><i class="fas fa-phone-alt me-2"></i> +880 1898-922200</li>
+                            <li><i class="fas fa-phone-alt me-2"></i> +880 1996-547457</li>
+                            <li><i class="fas fa-envelope me-2"></i> gapushgupush@gmail.com</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="footer-links">
+                        <h5>Business Hours</h5>
+                        <ul>
+                            <li><strong>Sunday - Thursday:</strong></li>
+                            <li>10:00 AM - 11:00 PM</li>
+                            <li><strong>Friday - Saturday:</strong></li>
+                            <li>10:00 AM - 12:00 AM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Gapush Gupush. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Terms Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Terms and Conditions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Delivery Policy:</strong> We deliver within Chittagong city areas. Delivery time may vary based on location and order volume.</p>
+                    <p><strong>Payment:</strong> We accept cash on delivery, bKash, and credit/debit cards.</p>
+                    <p><strong>Cancellation:</strong> Orders can be cancelled within 10 minutes of placement.</p>
+                    <p><strong>Quality Assurance:</strong> We ensure the highest quality of food. In case of any issues, please contact us immediately.</p>
+                    <p><strong>Privacy:</strong> Your personal information is secure with us and will not be shared with third parties.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Gapush Gupush</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="inner-page">
+    <!-- Header (Solid) -->
+    <header class="header-solid">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="brand-logo">Gapush<span>Gupush</span></div>
+                    <div class="tagline">Revive Your Taste</div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="menu.html">Menu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="shop.html">Order Online</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item ms-lg-3">
+                            <a href="cart.html" class="btn btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span class="cart-count">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1>Shopping Cart</h1>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item"><a href="shop.html">Shop</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Cart</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="cart-container" id="cart-items">
+                        <!-- Cart items will be loaded here -->
+                        <div class="empty-cart text-center py-5">
+                            <div class="empty-cart-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <h3>Your cart is empty</h3>
+                            <p class="text-muted mb-4">Add some delicious items from our menu</p>
+                            <a href="shop.html" class="btn btn-primary">Continue Shopping</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="cart-summary">
+                        <h4 class="mb-4">Order Summary</h4>
+                        <div class="summary-item">
+                            <span>Subtotal</span>
+                            <span class="summary-value">৳ <span id="subtotal">0</span></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Delivery Charge</span>
+                            <span class="summary-value">৳ <span id="delivery">50</span></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Tax (5%)</span>
+                            <span class="summary-value">৳ <span id="tax">0</span></span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Total</span>
+                            <span class="summary-value">৳ <span id="total">0</span></span>
+                        </div>
+                        <div class="cart-actions mt-4">
+                            <a href="checkout.html" class="btn btn-primary btn-lg w-100 mb-3" id="checkout-btn">Proceed to Checkout</a>
+                            <a href="shop.html" class="btn btn-outline-primary w-100">Continue Shopping</a>
+                        </div>
+                    </div>
+                    
+                    <div class="delivery-info mt-4">
+                        <h5><i class="fas fa-info-circle me-2"></i> Delivery Information</h5>
+                        <p class="small">Delivery within 45-60 minutes in Chittagong city areas. Free delivery on orders above ৳ 500.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a href="index.html" class="footer-logo">Gapush<span>Gupush</span></a>
+                    <div class="footer-tagline">Revive Your Taste</div>
+                    <p class="footer-about">Bringing you the best fusion of traditional Bangladeshi flavors and modern fast-food concepts in Chittagong.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/gapushgupush.bd" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="menu.html">Our Menu</a></li>
+                            <li><a href="shop.html">Order Online</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Contact Info</h5>
+                        <ul>
+                            <li><i class="fas fa-map-marker-alt me-2"></i> Chittagong, Bangladesh</li>
+                            <li><i class="fas fa-phone-alt me-2"></i> +880 1898-922200</li>
+                            <li><i class="fas fa-phone-alt me-2"></i> +880 1996-547457</li>
+                            <li><i class="fas fa-envelope me-2"></i> gapushgupush@gmail.com</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="footer-links">
+                        <h5>Business Hours</h5>
+                        <ul>
+                            <li><strong>Sunday - Thursday:</strong></li>
+                            <li>10:00 AM - 11:00 PM</li>
+                            <li><strong>Friday - Saturday:</strong></li>
+                            <li>10:00 AM - 12:00 AM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Gapush Gupush. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

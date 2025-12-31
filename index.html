@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gapush Gupush | Authentic Bangladeshi Restaurant in Chittagong</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&family=Montserrat:wght@800;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    
+    <style>
+        :root {
+            --primary: #E63946;
+            --primary-light: #FF6B6B;
+            --secondary: #FFB347;
+            --secondary-light: #FFD166;
+            --accent: #06D6A0;
+            --dark: #2A2D34;
+            --light: #F8F9FA;
+            --gold: #FFD700;
+            --orange: #FF8C42;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            line-height: 1.7;
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+        }
+        
+        /* Enhanced Logo Styling */
+        .brand-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 2.2rem;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            padding: 5px 0;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .brand-logo span {
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+            animation: logoPulse 3s infinite;
+        }
+        
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .brand-logo:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+        }
+        
+        .brand-logo:hover:before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        .tagline {
+            font-family: 'Dancing Script', cursive;
+            color: var(--secondary-light);
+            font-size: 1.3rem;
+            margin-top: -3px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Header - Transparent with Animation */
+        .header-transparent {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: transparent;
+            transition: var(--transition);
+            padding: 20px 0;
+        }
+        
+        .header-transparent.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .header-transparent.scrolled .brand-logo {
+            background: linear-gradient(90deg, var(--primary), var(--orange));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .header-transparent.scrolled .tagline {
+            color: var(--dark);
+        }
+        
+        /* Navigation */
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+            margin: 0 8px;
+            position: relative;
+            padding: 10px 15px !important;
+            transition: var(--transition);
+            border-radius: 5px;
+        }
+        
+        .header-transparent.scrolled .nav-link {
+            color: var(--dark) !important;
+        }
+        
+        .nav-link:before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+        
+        .nav-link:hover:before,
+        .nav-link.active:before {
+            width: 80%;
+        }
+        
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary) !important;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Cart Button */
+        .btn-cart {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary), var(--orange));
+            color: white;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.3);
+            transition: var(--transition);
+            border: none;
+        }
+        
+        .btn-cart:hover {
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 15px 30px rgba(230, 57, 70, 0.4);
+            color: white;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 2px solid white;
+        }
+        
+        /* Swiper Hero Slider */
+        .hero-section {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .swiper-slide {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .swiper-slide:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 100%);
+        }
+        
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .slide-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+            line-height: 1.1;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .slide-content .slide-tagline {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: var(--secondary-light);
+            margin-bottom: 25px;
+            display: block;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .slide-content p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            opacity: 0.9;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        
+        /* Swiper Navigation Buttons */
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: white;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+        
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            font-size: 1.5rem;
+        }
+        
+        .swiper-button-next:hover,
+        .swiper-button-prev:hover {
+            background: rgba(230, 57, 70, 0.8);
+            transform: scale(1.1);
+        }
+        
+        /* Swiper Pagination */
+        .swiper-pagination-bullet {
+            width: 12px;
+            height: 12px;
+            background: white;
+            opacity: 0.5;
+            transition: var(--transition);
+        }
+        
+        .swiper-pagination-bullet-active {
+            opacity: 1;
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--orange));
+            border: none;
+            padding: 16px 35px;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: var(--transition);
+            color: white;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 25px rgba(230, 57, 70, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--orange), var(--primary));
+            transition: all 0.6s ease;
+            z-index: -1;
+        }
+        
+        .btn-primary:hover:before {
+            left: 0;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(230, 57, 70, 0.4);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 14px 30px;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: var(--transition);
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Section Common */
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            background: linear-gradient(90deg, var(--primary), var(--orange));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .section-title .subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .section-title .divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        /* About Section */
+        .about-section {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.05) 0%, rgba(255, 140, 66, 0.05) 100%);
+            z-index: -1;
+            border-radius: 50px 0 0 50px;
+        }
+        
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            transform: rotate(-2deg);
+            transition: var(--transition);
+        }
+        
+        .about-img:hover {
+            transform: rotate(0deg);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-content h3 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+        }
+        
+        .feature-list li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list i {
+            color: var(--accent);
+            margin-right: 15px;
+            font-size: 1.3rem;
+            background: rgba(6, 214, 160, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Stats Counter */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--orange) 100%);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0V100H1000V0C1000,0 750,50 500,50 250,50 0,0 0,0Z" fill="white" opacity="0.1"/></svg>');
+            background-size: 100% 100px;
+            background-repeat: no-repeat;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+        
+        /* Menu Categories */
+        .menu-categories {
+            background-color: var(--light);
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+            text-decoration: none;
+            color: var(--dark);
+            display: block;
+            position: relative;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-20px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .category-img {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+        
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+        }
+        
+        .category-content {
+            padding: 30px;
+        }
+        
+        .category-content h4 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .category-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .category-btn {
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+        }
+        
+        .category-btn i {
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .category-card:hover .category-btn i {
+            transform: translateX(10px);
+        }
+        
+        /* Signature Dishes */
+        .signature-dishes {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 179, 71, 0.05) 0%, rgba(255, 107, 107, 0.05) 100%);
+        }
+        
+        .dish-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 100%;
+        }
+        
+        .dish-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .dish-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .dish-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .dish-card:hover .dish-img img {
+            transform: scale(1.1);
+        }
+        
+        .dish-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(6, 214, 160, 0.3);
+        }
+        
+        .dish-content {
+            padding: 30px;
+            position: relative;
+        }
+        
+        .dish-content h4 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .dish-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .dish-price {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .dish-rating {
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        
+        /* Testimonials */
+        .testimonials-section {
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1c22 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+        }
+        
+        .testimonial-content {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 20px;
+            border: 3px solid var(--accent);
+        }
+        
+        .author-info h5 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Special Offers */
+        .offers-section {
+            background: linear-gradient(135deg, rgba(6, 214, 160, 0.05) 0%, rgba(255, 179, 71, 0.05) 100%);
+        }
+        
+        .offer-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .offer-img {
+            width: 40%;
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .offer-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .offer-card:hover .offer-img img {
+            transform: scale(1.1);
+        }
+        
+        .offer-content {
+            width: 60%;
+            padding: 40px;
+        }
+        
+        .offer-badge {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .offer-content h4 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .offer-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        .new-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .offer-timer {
+            background: rgba(230, 57, 70, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .timer-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .timer {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .timer-item {
+            text-align: center;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            min-width: 70px;
+        }
+        
+        .timer-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .timer-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Reservation CTA */
+        .reservation-cta {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reservation-cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .reservation-cta p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            opacity: 0.9;
+        }
+        
+        /* Gallery */
+        .gallery-section {
+            background: var(--light);
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 300px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay h5 {
+            color: white;
+            font-size: 1.5rem;
+            transform: translateY(20px);
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay h5 {
+            transform: translateY(0);
+        }
+        
+        /* Contact */
+        .contact-info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            height: 100%;
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--orange));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info h4 {
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+        
+        .contact-form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-control {
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(230, 57, 70, 0.25);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+            position: relative;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .footer-logo span {
+            color: var(--accent);
+        }
+        
+        .footer-tagline {
+            font-family: 'Dancing Script', cursive;
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+        
+        .footer-about {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .footer-links h5 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-links h5:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+        }
+        
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .footer-contact i {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--accent);
+        }
+        
+        .social-links {
+            margin-top: 30px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            margin-top: 70px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 1s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+        
+        /* Floating Button */
+        .floating-order-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            background: linear-gradient(135deg, var(--primary), var(--orange));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 18px 35px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 15px 35px rgba(230, 57, 70, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .floating-order-btn i {
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .floating-order-btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(230, 57, 70, 0.5);
+            color: white;
+        }
+        
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 1001;
+            transition: width 0.1s ease;
+        }
+        
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--dark);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 998;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .slide-content h1 {
+                font-size: 3.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+            
+            .reservation-cta h2 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .slide-content h1 {
+                font-size: 3rem;
+            }
+            
+            .slide-content .slide-tagline {
+                font-size: 1.8rem;
+            }
+            
+            .offer-card {
+                flex-direction: column;
+            }
+            
+            .offer-img, .offer-content {
+                width: 100%;
+            }
+            
+            .offer-img {
+                height: 250px;
+            }
+            
+            .brand-logo {
+                font-size: 1.8rem;
+            }
+            
+            .nav-link {
+                margin: 0 5px;
+                padding: 8px 12px !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .slide-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .slide-content .slide-tagline {
+                font-size: 1.5rem;
+            }
+            
+            .swiper-button-next,
+            .swiper-button-prev {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 280px;
+                text-align: center;
+            }
+            
+            .section-padding {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .reservation-cta h2 {
+                font-size: 2.5rem;
+            }
+            
+            .stat-number {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .slide-content h1 {
+                font-size: 2rem;
+            }
+            
+            .brand-logo {
+                font-size: 1.6rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+            
+            .swiper-button-next,
+            .swiper-button-prev {
+                display: none;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .reservation-cta h2 {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .floating-order-btn {
+                padding: 15px 25px;
+                font-size: 1rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+    
+    <!-- Header -->
+    <header class="header-transparent">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <div class="brand-logo">Gapush<span>Gupush</span></div>
+                    <div class="tagline">Revive Your Taste</div>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="menu.html">Menu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="shop.html">Order Online</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="cart.html">Cart</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="checkout.html">Checkout</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="gapushGupush.html">Landing Page</a>
+                        </li>
+                        <li class="nav-item ms-lg-3">
+                            <a href="cart.html" class="btn btn-cart">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span class="cart-count">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Swiper Slider -->
+    <section class="hero-section">
+        <!-- Swiper Slider -->
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <!-- Slide 1 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');">
+                    <div class="slide-content">
+                        <h1>Authentic Bangladeshi Cuisine</h1>
+                        <div class="slide-tagline">Revive Your Taste</div>
+                        <p>Experience the perfect fusion of traditional Bangladeshi flavors with modern culinary techniques. From sizzling burgers to authentic local delicacies.</p>
+                        <div class="hero-btns">
+                            <a href="#menu" class="btn btn-primary">
+                                <i class="fas fa-utensils me-2"></i>Explore Our Menu
+                            </a>
+                            <a href="tel:+8801898922200" class="btn btn-secondary">
+                                <i class="fas fa-phone-alt me-2"></i>Call Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');">
+                    <div class="slide-content">
+                        <h1>Only Cold Coffee is Real</h1>
+                        <div class="slide-tagline">Facebook Famous Drink</div>
+                        <p>Our legendary cold coffee that has taken Chittagong by storm. Rich, creamy, and perfectly balanced sweetness that everyone loves.</p>
+                        <div class="hero-btns">
+                            <a href="shop.html" class="btn btn-primary">
+                                <i class="fas fa-coffee me-2"></i>Order Cold Coffee
+                            </a>
+                            <a href="menu.html" class="btn btn-secondary">
+                                <i class="fas fa-book-open me-2"></i>View Full Menu
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');">
+                    <div class="slide-content">
+                        <h1>Spicy Chicken Chap</h1>
+                        <div class="slide-tagline">Traditional Bangladeshi Style</div>
+                        <p>Authentic Bangladeshi chicken preparation with our special blend of 12 spices. Served with paratha or naan bread.</p>
+                        <div class="hero-btns">
+                            <a href="shop.html" class="btn btn-primary">
+                                <i class="fas fa-fire-alt me-2"></i>Order Now
+                            </a>
+                            <a href="tel:+8801898922200" class="btn btn-secondary">
+                                <i class="fas fa-motorcycle me-2"></i>Fast Delivery
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 4 -->
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');">
+                    <div class="slide-content">
+                        <h1>Special Burger Combo</h1>
+                        <div class="slide-tagline">Limited Time Offer</div>
+                        <p>Get our famous Gapush Special Burger + Cold Coffee + French Fries at a special combo price. Don't miss this amazing deal!</p>
+                        <div class="hero-btns">
+                            <a href="shop.html" class="btn btn-primary">
+                                <i class="fas fa-bolt me-2"></i>Grab This Deal
+                            </a>
+                            <a href="#offers" class="btn btn-secondary">
+                                <i class="fas fa-tags me-2"></i>More Offers
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Swiper Navigation Buttons -->
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+            
+            <!-- Swiper Pagination -->
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section section-padding" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1554679665-f5537f187268?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gapush Gupush Restaurant">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-content">
+                        <div class="section-title text-start mb-4">
+                            <span class="subtitle">Our Story</span>
+                            <h3>Bringing Authentic Bangladeshi Flavors to Chittagong</h3>
+                            <div class="divider" style="margin: 20px 0;"></div>
+                        </div>
+                        <p>Founded in 2015, Gapush Gupush has quickly become a beloved culinary destination in Chittagong. Our name represents the joyful experience of savoring delicious food that truly "revives your taste".</p>
+                        <p>We specialize in bridging traditional Bangladeshi cuisine with contemporary fast-food culture, creating unique flavor combinations that delight our customers.</p>
+                        <ul class="feature-list">
+                            <li><i class="fas fa-check"></i> Fresh ingredients sourced daily</li>
+                            <li><i class="fas fa-check"></i> Traditional recipes with modern twist</li>
+                            <li><i class="fas fa-check"></i> 76,000+ Facebook followers community</li>
+                            <li><i class="fas fa-check"></i> Fast delivery across Chittagong</li>
+                        </ul>
+                        <a href="about.html" class="btn btn-primary mt-3">
+                            Read More About Us <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Counter -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-5 mb-md-0">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="76000">0</div>
+                        <div class="stat-label">Facebook Followers</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6 mb-5 mb-md-0">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="5000">0</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="50">0</div>
+                        <div class="stat-label">Menu Items</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="8">0</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Categories -->
+    <section class="menu-categories section-padding" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Our Menu</span>
+                <h2>Explore Categories</h2>
+                <div class="divider"></div>
+                <p>Discover our wide range of delicious offerings, from traditional Bangladeshi dishes to modern fast-food favorites.</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <a href="shop.html?category=burgers" class="category-card">
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Burgers">
+                            <div class="category-overlay">
+                                <h5 class="text-white">Burgers</h5>
+                            </div>
+                        </div>
+                        <div class="category-content">
+                            <h4>Burgers & Sandwiches</h4>
+                            <p>Juicy burgers with unique Bangladeshi twist and delicious sandwiches</p>
+                            <div class="category-btn">
+                                View Items <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <a href="shop.html?category=local" class="category-card">
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Local Specialties">
+                            <div class="category-overlay">
+                                <h5 class="text-white">Local Food</h5>
+                            </div>
+                        </div>
+                        <div class="category-content">
+                            <h4>Local Specialties</h4>
+                            <p>Authentic Bangladeshi dishes prepared with traditional recipes</p>
+                            <div class="category-btn">
+                                View Items <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <a href="shop.html?category=snacks" class="category-card">
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Snacks">
+                            <div class="category-overlay">
+                                <h5 class="text-white">Snacks</h5>
+                            </div>
+                        </div>
+                        <div class="category-content">
+                            <h4>Snacks & Sides</h4>
+                            <p>Crispy snacks and delicious sides to complement your meal</p>
+                            <div class="category-btn">
+                                View Items <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <a href="shop.html?category=beverages" class="category-card">
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Beverages">
+                            <div class="category-overlay">
+                                <h5 class="text-white">Drinks</h5>
+                            </div>
+                        </div>
+                        <div class="category-content">
+                            <h4>Beverages</h4>
+                            <p>Refreshing drinks including our famous "Only Cold Coffee is Real"</p>
+                            <div class="category-btn">
+                                View Items <i class="fas fa-arrow-right"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <a href="shop.html" class="btn btn-primary btn-lg">
+                    <i class="fas fa-book-open me-2"></i>View Full Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Dishes -->
+    <section class="signature-dishes section-padding" id="signature">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Customer Favorites</span>
+                <h2>Signature Dishes</h2>
+                <div class="divider"></div>
+                <p>Try our most popular dishes that have made us famous in Chittagong</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="dish-card">
+                        <div class="dish-img position-relative">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gapush Special Burger">
+                            <div class="dish-badge">Bestseller</div>
+                        </div>
+                        <div class="dish-content">
+                            <h4>Gapush Special Burger</h4>
+                            <p>Double patty with our special sauce, cheese, lettuce, and secret spice blend</p>
+                            <div class="dish-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="ms-2">(4.7/5)</span>
+                            </div>
+                            <span class="dish-price">৳ 320</span>
+                            <button class="btn btn-primary w-100 add-to-cart" data-id="1">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="dish-card">
+                        <div class="dish-img position-relative">
+                            <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cold Coffee">
+                            <div class="dish-badge" style="background: var(--accent);">Facebook Famous</div>
+                        </div>
+                        <div class="dish-content">
+                            <h4>Only Cold Coffee is Real</h4>
+                            <p>Rich and creamy iced coffee topped with whipped cream - Our legendary drink</p>
+                            <div class="dish-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="ms-2">(5/5)</span>
+                            </div>
+                            <span class="dish-price">৳ 150</span>
+                            <button class="btn btn-primary w-100 add-to-cart" data-id="2">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="dish-card">
+                        <div class="dish-img position-relative">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chicken Chap">
+                            <div class="dish-badge" style="background: var(--secondary);">Spicy</div>
+                        </div>
+                        <div class="dish-content">
+                            <h4>Spicy Chicken Chap</h4>
+                            <p>Traditional Bangladeshi style chicken with aromatic spices and herbs</p>
+                            <div class="dish-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="ms-2">(4.9/5)</span>
+                            </div>
+                            <span class="dish-price">৳ 280</span>
+                            <button class="btn btn-primary w-100 add-to-cart" data-id="3">
+                                <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section section-padding" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">What People Say</span>
+                <h2 style="color: white;">Customer Reviews</h2>
+                <div class="divider"></div>
+                <p style="color: rgba(255,255,255,0.8);">Don't just take our word for it - hear from our satisfied customers</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "The best Bangladeshi food I've had outside of Dhaka! The ilish maach was absolutely perfect. Will definitely be coming back!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer">
+                            </div>
+                            <div class="author-info">
+                                <h5>Rahim Khan</h5>
+                                <p>Regular Customer</p>
+                                <div class="rating">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "Authentic flavors and excellent service. The ambience reminds me of traditional Bengali homes. Highly recommended!"
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer">
+                            </div>
+                            <div class="author-info">
+                                <h5>Priya Sharma</h5>
+                                <p>Food Blogger</p>
+                                <div class="rating">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star-half-alt text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            "As someone from Bangladesh, I can vouch for the authenticity of their dishes. The shorshe ilish took me back to my childhood."
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-img">
+                                <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Customer">
+                            </div>
+                            <div class="author-info">
+                                <h5>Arif Hossain</h5>
+                                <p>Food Critic</p>
+                                <div class="rating">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                    <i class="fas fa-star text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="offers-section section-padding" id="offers">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Special Deals</span>
+                <h2>Today's Offers</h2>
+                <div class="divider"></div>
+                <p>Don't miss out on our exclusive deals and discounts</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="offer-card">
+                        <div class="offer-img">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Burger Combo">
+                        </div>
+                        <div class="offer-content">
+                            <div class="offer-badge">Limited Time Offer</div>
+                            <h4>Mega Burger Combo</h4>
+                            <p>Get our famous Gapush Special Burger + Cold Coffee + French Fries at an unbelievable price!</p>
+                            <div class="offer-price">
+                                <span class="old-price">৳ 590</span>
+                                <span class="new-price">৳ 450</span>
+                            </div>
+                            <p class="text-muted">Save ৳ 140 with this combo offer</p>
+                            <div class="offer-timer">
+                                <div class="timer-title">Offer ends in:</div>
+                                <div class="timer">
+                                    <div class="timer-item">
+                                        <div class="timer-number" id="hours">12</div>
+                                        <div class="timer-label">Hours</div>
+                                    </div>
+                                    <div class="timer-item">
+                                        <div class="timer-number" id="minutes">45</div>
+                                        <div class="timer-label">Minutes</div>
+                                    </div>
+                                    <div class="timer-item">
+                                        <div class="timer-number" id="seconds">30</div>
+                                        <div class="timer-label">Seconds</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary mt-4 w-100 add-to-cart" data-id="combo1">
+                                <i class="fas fa-bolt me-2"></i>Grab This Deal
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation CTA -->
+    <section class="reservation-cta">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h2>Reserve Your Table</h2>
+                    <p>Book your table in advance to ensure the best dining experience. We recommend reserving especially on weekends and holidays.</p>
+                    <a href="tel:+8801898922200" class="btn btn-primary btn-lg me-3">
+                        <i class="fas fa-phone-alt me-2"></i>Call to Book
+                    </a>
+                    <a href="#contact" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-calendar-alt me-2"></i>Online Reservation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery-section section-padding" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Our Gallery</span>
+                <h2>Food & Ambience</h2>
+                <div class="divider"></div>
+                <p>Take a look at our delicious food and cozy restaurant atmosphere</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1554679665-f5537f187268?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Restaurant Interior">
+                    <div class="gallery-overlay">
+                        <h5>Restaurant Interior</h5>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Burger">
+                    <div class="gallery-overlay">
+                        <h5>Signature Burger</h5>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cold Coffee">
+                    <div class="gallery-overlay">
+                        <h5>Famous Cold Coffee</h5>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Local Food">
+                    <div class="gallery-overlay">
+                        <h5>Local Specialties</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section-padding" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <span class="subtitle">Get In Touch</span>
+                <h2>Contact Us</h2>
+                <div class="divider"></div>
+                <p>We'd love to hear from you. Reach out to us for reservations, feedback, or any inquiries.</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <div class="contact-info-card">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="contact-icon me-3">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h5>Our Location</h5>
+                                <p class="mb-0">Chittagong, Bangladesh</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="contact-icon me-3">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h5>Phone Numbers</h5>
+                                <p class="mb-1">+880 1898-922200</p>
+                                <p class="mb-0">+880 1996-547457</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="contact-icon me-3">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h5>Email Address</h5>
+                                <p class="mb-0">gapushgupush@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center">
+                            <div class="contact-icon me-3">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h5>Business Hours</h5>
+                                <p class="mb-1">Sunday - Thursday: 10 AM - 11 PM</p>
+                                <p class="mb-0">Friday - Saturday: 10 AM - 12 AM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-8">
+                    <div class="contact-form-card">
+                        <h4 class="mb-4">Send Us a Message</h4>
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <input type="text" class="form-control form-control-lg" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <input type="email" class="form-control form-control-lg" placeholder="Your Email" required>
+                                </div>
+                                <div class="col-12 mb-4">
+                                    <input type="text" class="form-control form-control-lg" placeholder="Subject" required>
+                                </div>
+                                <div class="col-12 mb-4">
+                                    <textarea class="form-control form-control-lg" rows="5" placeholder="Your Message" required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <a href="index.html" class="footer-logo">Gapush<span>Gupush</span></a>
+                    <div class="footer-tagline">Revive Your Taste</div>
+                    <p class="footer-about">Serving authentic Bangladeshi cuisine with a modern twist since 2015. Experience the true taste of Bengal with our traditional recipes and innovative creations.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/gapushgupush.bd" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Quick Links</h5>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#menu">Our Menu</a></li>
+                            <li><a href="#signature">Signature Dishes</a></li>
+                            <li><a href="#gallery">Gallery</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-5 mb-md-0">
+                    <div class="footer-links">
+                        <h5>Contact Info</h5>
+                        <ul class="footer-contact">
+                            <li>
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Chittagong, Bangladesh</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone-alt"></i>
+                                <span>+880 1898-922200</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone-alt"></i>
+                                <span>+880 1996-547457</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <span>gapushgupush@gmail.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3">
+                    <div class="footer-links">
+                        <h5>Newsletter</h5>
+                        <p class="mb-3" style="color: rgba(255,255,255,0.7);">Subscribe to our newsletter for updates and special offers.</p>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email">
+                            <button class="btn btn-primary" type="button">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="mt-4">
+                            <h6>Service Options</h6>
+                            <div class="d-flex flex-wrap gap-2 mt-2">
+                                <span class="badge bg-primary">Home Delivery</span>
+                                <span class="badge bg-success">Takeaway</span>
+                                <span class="badge bg-warning">Dine-In</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Gapush Gupush. All Rights Reserved. | Designed with <i class="fas fa-heart text-danger"></i> for Chittagong Food Lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Order Button -->
+    <a href="shop.html" class="floating-order-btn">
+        <i class="fas fa-shopping-cart"></i> Order Now
+    </a>
+    
+    <!-- Back to Top -->
+    <a href="#home" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script>
+        // Initialize Swiper Slider
+        const swiper = new Swiper('.mySwiper', {
+            // Optional parameters
+            direction: 'horizontal',
+            loop: true,
+            speed: 800,
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false,
+            },
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            },
+            
+            // Pagination
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true,
+            },
+            
+            // Navigation arrows
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev',
+            },
+            
+            // Responsive breakpoints
+            breakpoints: {
+                320: {
+                    slidesPerView: 1,
+                    spaceBetween: 0
+                },
+                768: {
+                    slidesPerView: 1,
+                    spaceBetween: 0
+                },
+                1024: {
+                    slidesPerView: 1,
+                    spaceBetween: 0
+                }
+            }
+        });
+        
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header-transparent');
+            const scrollProgress = document.querySelector('.scroll-progress');
+            const backToTop = document.querySelector('.back-to-top');
+            
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Scroll Progress
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            scrollProgress.style.width = scrolled + "%";
+            
+            // Back to Top Button
+            if (window.scrollY > 500) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        // Animate Elements on Scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-fade-in');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if(elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+        
+        // Initialize elements for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.animate-fade-in');
+            animatedElements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(50px)';
+                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+            
+            window.addEventListener('scroll', animateOnScroll);
+            animateOnScroll(); // Trigger once on load
+            
+            // Stats Counter
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-count'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current);
+                    }
+                }, 20);
+            });
+            
+            // Countdown Timer for Offer
+            function updateCountdown() {
+                const hoursElement = document.getElementById('hours');
+                const minutesElement = document.getElementById('minutes');
+                const secondsElement = document.getElementById('seconds');
+                
+                let hours = parseInt(hoursElement.textContent);
+                let minutes = parseInt(minutesElement.textContent);
+                let seconds = parseInt(secondsElement.textContent);
+                
+                seconds--;
+                
+                if (seconds < 0) {
+                    seconds = 59;
+                    minutes--;
+                    
+                    if (minutes < 0) {
+                        minutes = 59;
+                        hours--;
+                        
+                        if (hours < 0) {
+                            // Timer expired
+                            hours = 0;
+                            minutes = 0;
+                            seconds = 0;
+                            clearInterval(countdownTimer);
+                        }
+                    }
+                }
+                
+                hoursElement.textContent = hours.toString().padStart(2, '0');
+                minutesElement.textContent = minutes.toString().padStart(2, '0');
+                secondsElement.textContent = seconds.toString().padStart(2, '0');
+            }
+            
+            const countdownTimer = setInterval(updateCountdown, 1000);
+            
+            // Cart Functionality
+            let cartCount = 0;
+            
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    cartCount++;
+                    document.querySelector('.cart-count').textContent = cartCount;
+                    
+                    // Show notification
+                    showNotification('Item added to cart!');
+                    
+                    // Animation
+                    this.innerHTML = '<i class="fas fa-check me-2"></i>Added!';
+                    this.style.background = 'var(--accent)';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-cart-plus me-2"></i>Add to Cart';
+                        this.style.background = '';
+                    }, 2000);
+                });
+            });
+            
+            function showNotification(message) {
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.innerHTML = `
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-check-circle text-success me-3" style="font-size: 1.5rem;"></i>
+                        <div>
+                            <h6 class="mb-0">Success!</h6>
+                            <p class="mb-0">${message}</p>
+                        </div>
+                    </div>
+                `;
+                
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 30px;
+                    background: white;
+                    padding: 20px;
+                    border-radius: 15px;
+                    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+                    z-index: 9999;
+                    animation: slideInRight 0.5s ease;
+                    border-left: 5px solid var(--accent);
+                    max-width: 350px;
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOutRight 0.5s ease';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 3000);
+                
+                // Add CSS for animations
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOutRight {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            // Smooth Scrolling for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    if(this.getAttribute('href') === '#') return;
+                    
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Update active nav link
+                        if(this.classList.contains('nav-link')) {
+                            document.querySelectorAll('.nav-link').forEach(link => {
+                                link.classList.remove('active');
+                            });
+                            this.classList.add('active');
+                        }
+                    }
+                });
+            });
+            
+            // Update active nav link on scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section');
+                const navLinks = document.querySelectorAll('.nav-link');
+                
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if(window.scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if(link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    } else if(current === '' && link.getAttribute('href') === 'index.html') {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Contact Form Submission
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // In a real application, you would send the form data to a server here
+                showNotification('Thank you for your message! We will get back to you soon.');
+                this.reset();
+            });
+            
+            // Newsletter Form
+            document.querySelector('.footer-links button').addEventListener('click', function() {
+                const emailInput = this.parentElement.querySelector('input');
+                if(emailInput.value) {
+                    showNotification('Thank you for subscribing to our newsletter!');
+                    emailInput.value = '';
+                }
+            });
+            
+            // Auto-hide header on scroll down, show on scroll up
+            let lastScrollTop = 0;
+            const header = document.querySelector('.header-transparent');
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > lastScrollTop && scrollTop > 100) {
+                    // Scroll down
+                    header.style.transform = 'translateY(-100%)';
+                } else {
+                    // Scroll up
+                    header.style.transform = 'translateY(0)';
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+        });
+    </script>
+</body>
+</html>

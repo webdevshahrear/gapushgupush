@@ -1,0 +1,285 @@
+/* Responsive Styles for Gapush Gupush Website */
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .hero-slider .carousel-caption {
+        padding: 0 100px;
+    }
+    
+    .hero-slider .carousel-caption h1 {
+        font-size: 4.5rem;
+    }
+}
+
+/* Medium devices (tablets, 768px to 991px) */
+@media (max-width: 991px) and (min-width: 768px) {
+    .hero-slider .carousel-caption h1 {
+        font-size: 3.5rem;
+    }
+    
+    .carousel-caption .tagline {
+        font-size: 1.8rem;
+    }
+    
+    .section-title h2 {
+        font-size: 2.3rem;
+    }
+}
+
+/* Small devices (landscape phones, 576px to 767px) */
+@media (max-width: 767px) and (min-width: 576px) {
+    .hero-slider .carousel-caption h1 {
+        font-size: 2.8rem;
+    }
+    
+    .carousel-caption .tagline {
+        font-size: 1.5rem;
+    }
+    
+    .carousel-caption p {
+        font-size: 1rem;
+    }
+    
+    .section-title h2 {
+        font-size: 2rem;
+    }
+    
+    .section-padding {
+        padding: 70px 0;
+    }
+    
+    .category-card {
+        padding: 20px 15px;
+    }
+    
+    .category-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+}
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575px) {
+    .hero-slider .carousel-caption h1 {
+        font-size: 2.2rem;
+    }
+    
+    .carousel-caption .tagline {
+        font-size: 1.2rem;
+    }
+    
+    .carousel-caption p {
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .section-title h2 {
+        font-size: 1.8rem;
+    }
+    
+    .section-padding {
+        padding: 50px 0;
+    }
+    
+    .page-header {
+        padding: 80px 0 40px;
+        margin-top: 66px;
+    }
+    
+    .page-header h1 {
+        font-size: 2rem;
+    }
+    
+    /* Navigation */
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+    
+    .tagline {
+        font-size: 1rem;
+    }
+    
+    /* Cart and Checkout */
+    .cart-summary,
+    .order-summary {
+        position: static;
+        margin-top: 30px;
+    }
+    
+    .checkout-form,
+    .cart-container {
+        padding: 20px;
+    }
+    
+    /* Footer */
+    footer {
+        padding: 50px 0 20px;
+    }
+    
+    .footer-logo {
+        font-size: 1.8rem;
+    }
+    
+    .footer-tagline {
+        font-size: 1.2rem;
+    }
+    
+    .social-links a {
+        width: 35px;
+        height: 35px;
+        line-height: 35px;
+        font-size: 1rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .header-solid,
+    .page-header,
+    footer,
+    .btn-cart,
+    .cart-actions {
+        display: none !important;
+    }
+    
+    body {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    
+    .checkout-form,
+    .order-summary,
+    .cart-container,
+    .cart-summary {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        padding: 20px !important;
+    }
+}
+
+/* High contrast mode for accessibility */
+@media (prefers-contrast: high) {
+    :root {
+        --primary: #d43f00;
+        --secondary: #ff8c00;
+        --accent: #00875a;
+    }
+    
+    .btn-primary {
+        border: 2px solid black;
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .food-card:hover,
+    .category-card:hover,
+    .signature-card:hover {
+        transform: none !important;
+    }
+    
+    .carousel-item {
+        transition: none !important;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #121212;
+        color: #e0e0e0;
+    }
+    
+    .bg-light {
+        background-color: #1e1e1e !important;
+    }
+    
+    .food-card,
+    .cart-summary,
+    .order-summary,
+    .checkout-form,
+    .cart-container {
+        background-color: #1e1e1e;
+        color: #e0e0e0;
+    }
+    
+    .form-control {
+        background-color: #2d2d2d;
+        border-color: #404040;
+        color: #e0e0e0;
+    }
+    
+    .form-control:focus {
+        background-color: #2d2d2d;
+        border-color: var(--primary);
+        color: #e0e0e0;
+    }
+}
+
+/* Very small screens (iPhone SE, Galaxy Fold) */
+@media (max-width: 360px) {
+    .hero-slider .carousel-caption h1 {
+        font-size: 1.8rem;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+    
+    .section-title h2 {
+        font-size: 1.5rem;
+    }
+    
+    .filter-buttons {
+        justify-content: center;
+    }
+    
+    .filter-btn {
+        padding: 6px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Landscape mode for mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero-slider {
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .carousel-item {
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .carousel-caption {
+        top: 60%;
+    }
+}
+
+/* Fix for iOS Safari 100vh issue */
+@supports (-webkit-touch-callout: none) {
+    .hero-slider {
+        height: -webkit-fill-available;
+    }
+    
+    .carousel-item {
+        height: -webkit-fill-available;
+    }
+}
